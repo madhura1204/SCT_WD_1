@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Landing Page</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+#navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: transparent;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00f2ff;
+}
+
+.section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: white;
+}
+
+#navbar.home {
+    background: linear-gradient(90deg, #ff00cc, #3333ff);
+}
+body.home {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+#navbar.about {
+    background: linear-gradient(90deg, #8e2de2, #4a00e0);
+}
+body.about {
+    background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+}
+
+#navbar.services {
+    background: linear-gradient(90deg, #ff8008, #ffc837);
+}
+body.services {
+    background: linear-gradient(135deg, #f6d365, #fda085);
+}
+
+#navbar.contact {
+    background: linear-gradient(90deg, #11998e, #38ef7d);
+}
+body.contact {
+    background: linear-gradient(135deg, #84fab0, #8fd3f4);
+}
+</style>
+
+</head>
+
+<body>
+
+<nav id="navbar">
+    <div class="logo">MySite</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="home" class="section">Home Section</section>
+<section id="about" class="section">About Section</section>
+<section id="services" class="section">Services Section</section>
+<section id="contact" class="section">Contact Section</section>
+
+<script>
+
+window.addEventListener("scroll", () => {
+    const navbar = document.getElementById("navbar");
+    const sections = document.querySelectorAll("section");
+
+    let current = "";
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 60;
+        const sectionHeight = section.clientHeight;
+
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    
+    navbar.classList.remove("home", "about", "services", "contact");
+    document.body.classList.remove("home", "about", "services", "contact");
+
+    
+    if (current) {
+        navbar.classList.add(current);
+        document.body.classList.add(current);
+    }
+});
+</script>
+
+</body>
+</html>
